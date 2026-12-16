@@ -1,25 +1,64 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
+const phoneLabel = "+351 933 761 017";
+const phoneHref = "tel:+351933761017";
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <div className="site-shell">
+      <header className="site-header">
+        <a className="brand" href="/" aria-label="Alto Refúgio — página inicial">
+          <img
+            src="/alto-refugio-logo.png"
+            alt="Alto Refúgio"
+            width="1527"
+            height="671"
+          />
+        </a>
+        <a className="header-call" href={phoneHref} aria-label={`Ligar para ${phoneLabel}`}>
+          <span>Ligar</span>
+          <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+      </header>
+
+      <main className="main-content">
+        <section className="intro" aria-labelledby="intro-title">
+          <p className="eyebrow"><span className="eyebrow-mark" /> Alto Refúgio <span className="eyebrow-divider">/</span> Contacto</p>
+          <h1 id="intro-title">Estamos por aqui.</h1>
+          <p className="intro-copy">
+            Entre em contacto connosco ou consulte a informação de localização.
+          </p>
+          <a className="text-link" href={phoneHref}>
+            Fale connosco <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+        </section>
+
+        <section className="contact-card" aria-labelledby="contact-title">
+          <div className="card-topline">
+            <span className="card-label">Contacto direto</span>
+            <span className="card-index">01</span>
+          </div>
+          <h2 id="contact-title">Um telefonema<br /><em>e está feito.</em></h2>
+          <a className="phone-number" href={phoneHref}>
+            <span>{phoneLabel}</span>
+            <ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" />
+          </a>
+          <div className="card-rule" />
+          <div className="location-row">
+            <span className="location-icon"><MapPin size={17} strokeWidth={1.6} aria-hidden="true" /></span>
+            <div>
+              <span className="location-label">Localização</span>
+              <p>Morada por confirmar</p>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <footer className="site-footer">
+        <span>Alto Refúgio</span>
+        <span className="footer-note">Um telefonema e está feito.</span>
+        <span>© {new Date().getFullYear()}</span>
+      </footer>
     </div>
   );
 }
