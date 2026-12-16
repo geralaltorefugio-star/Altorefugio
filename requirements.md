@@ -6,7 +6,8 @@
 - Aplicar uma paleta bordô profunda e marfim, retirada visualmente do logótipo, com contrastes acessíveis.
 - Usar títulos serifados elegantes inspirados na tipografia do logótipo e texto corrido numa sans-serif legível.
 - Reduzir a escala tipográfica: títulos contidos e texto corrido de dimensão confortável, com escala adaptável a telemóvel.
-- Incluir o telefone **+351 933 761 017** como ligação `tel:` clicável.
+- Incluir o telefone **+244 933761017** em todos os pontos de contacto, com ligação `tel:+244933761017`.
+- Apresentar botões para Facebook (`facebook.com/altorefugio.ao`), Instagram (`instagram.com/altorefugio`) e TikTok (`tiktok.com/@altorefugio`). Os nomes de utilizador do Instagram e TikTok são uma interpretação provisória de «/Alto Refúgio».
 - Mostrar a localização como **«Morada por confirmar»**, sem inventar endereço, mapa ou instruções.
 - Construir uma página responsiva, clara e rápida, sem funcionalidades de servidor ou base de dados.
 - A página antiga permanece intacta; esta é uma nova versão editável e independente.

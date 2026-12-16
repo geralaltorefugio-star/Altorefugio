@@ -168,6 +168,24 @@ a:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
 .location-label { display: block; margin-bottom: 4px; color: #c5aaa0; font-size: 9px; }
 .location-row p { margin: 0; color: var(--ivory); font-size: 13px; line-height: 1.5; }
 
+.socials { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(247, 241, 233, 0.18); }
+.social-title { margin-bottom: 10px; }
+.social-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+.social-buttons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 0 9px;
+  border: 1px solid rgba(247, 241, 233, 0.35);
+  color: var(--ivory);
+  font-size: 10px;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.social-buttons a:hover { border-color: #d6b8aa; background: rgba(247, 241, 233, 0.09); }
+
 .site-footer {
   display: flex;
   align-items: center;

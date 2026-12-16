@@ -1,7 +1,12 @@
-import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 
-const phoneLabel = "+351 933 761 017";
-const phoneHref = "tel:+351933761017";
+const phoneLabel = "+244 933761017";
+const phoneHref = "tel:+244933761017";
+const socialLinks = [
+  { label: "Facebook", href: "https://www.facebook.com/altorefugio.ao" },
+  { label: "Instagram", href: "https://www.instagram.com/altorefugio" },
+  { label: "TikTok", href: "https://www.tiktok.com/@altorefugio" },
+];
 
 export default function Home() {
   return (
@@ -49,6 +54,23 @@ export default function Home() {
             <div>
               <span className="location-label">Localização</span>
               <p>Morada por confirmar</p>
+            </div>
+          </div>
+          <div className="socials" aria-label="Redes sociais Alto Refúgio">
+            <span className="location-label social-title">Siga-nos</span>
+            <div className="social-buttons">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Alto Refúgio no ${social.label}`}
+                >
+                  {social.label}
+                  <ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
         </section>
