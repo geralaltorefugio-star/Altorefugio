@@ -5,6 +5,9 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Admin from "./pages/Admin";
+import { AboutWindow, ContactWindow, QrWindow, ShareWindow } from "./pages/PublicWindows";
+import { PrayerWindow, ReflectionWindow, WordWindow } from "./pages/SpiritualWindows";
 
 // NOTE: About pages
 // - When the app has many pages, lazy-load them instead of importing each one above:
@@ -17,6 +20,14 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/sobre"} component={AboutWindow} />
+      <Route path={"/contacto"} component={ContactWindow} />
+      <Route path={"/partilhar"} component={ShareWindow} />
+      <Route path={"/qrcode"} component={QrWindow} />
+      <Route path={"/palavra"} component={WordWindow} />
+      <Route path={"/oracoes"} component={PrayerWindow} />
+      <Route path={"/reflexoes"} component={ReflectionWindow} />
+      <Route path={"/admin"} component={Admin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -34,7 +45,7 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider
         defaultTheme="light"
-        // switchable
+        switchable
       >
         <TooltipProvider>
           <Toaster />
