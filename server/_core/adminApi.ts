@@ -1,19 +1,20 @@
 import { createHash, createHmac, randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import type { Express, NextFunction, Request, RequestHandler, Response } from "express";
-import { and, eq, gt } from "drizzle-orm";
+import { and, count, desc, eq, gt } from "drizzle-orm";
 import { DEFAULT_SITE_CONTENT, type SiteContent } from "../../shared/site";
-import { adminSessions, adminUsers, siteSettings } from "../../drizzle/schema";
+import { adminSessions, adminUsers, communityComments, communityHearts, siteSettings } from "../../drizzle/schema";
 import { getDb } from "../db";
 
 const scrypt = promisify(scryptCallback);
 const COOKIE_NAME = "alto_refugio_admin_session";
 const SESSION_MS = 8 * 60 * 60 * 1000;
-const MAX_BODY_CHARS = 4096;
+const MAX_BODY_CHARS = 8192;
 const ALLOWED_KEYS = Object.keys(DEFAULT_SITE_CONTENT) as (keyof SiteContent)[];
 const LOGIN_LIMIT = 5;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const loginAttempts = new Map<string, { count: number; startedAt: number }>();
+const commentAttempts = new Map<string, { count: number; startedAt: number }>();
 
 type AdminIdentity = { id: number; email: string };
 type AdminSession = { sessionToken: string; sessionHash: string; admin: AdminIdentity };
@@ -200,10 +201,13 @@ function validateContent(input: unknown): SiteContent | null {
     intro: 500,
     about: 2400,
     phone: 40,
-    address: 300,
     facebook: 240,
     instagram: 240,
     tiktok: 240,
+    donationRecipient: 120,
+    donationBank: 100,
+    donationIban: 50,
+    donationReference: 100,
   };
   for (const key of ALLOWED_KEYS) {
     const value = raw[key];
@@ -227,7 +231,38 @@ function validateContent(input: unknown): SiteContent | null {
       return null;
     }
   }
+  result.donationIban = result.donationIban.replace(/\s/g, "").toUpperCase();
+  if (result.donationIban && !isValidIban(result.donationIban)) return null;
   return result;
+}
+
+function isValidIban(value: string): boolean {
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(value)) return false;
+  const rearranged = value.slice(4) + value.slice(0, 4);
+  let remainder = 0;
+  for (const char of rearranged) {
+    const digits = char >= "A" && char <= "Z" ? String(char.charCodeAt(0) - 55) : char;
+    for (const digit of digits) remainder = (remainder * 10 + Number(digit)) % 97;
+  }
+  return remainder === 1;
+}
+
+function visitorHash(value: unknown): string | null {
+  if (typeof value !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)) return null;
+  return hashToken(value.toLowerCase());
+}
+
+function canPostComment(req: Request): boolean {
+  const key = throttleKey(req);
+  const now = Date.now();
+  for (const [attemptKey, current] of commentAttempts) {
+    if (now - current.startedAt >= 60 * 60 * 1000) commentAttempts.delete(attemptKey);
+  }
+  const current = commentAttempts.get(key);
+  if (current && now - current.startedAt < 60 * 60 * 1000 && current.count >= 4) return false;
+  if (!current || now - current.startedAt >= 60 * 60 * 1000) commentAttempts.set(key, { count: 1, startedAt: now });
+  else current.count += 1;
+  return true;
 }
 
 function validateNewPassword(value: unknown): string | null {
@@ -239,6 +274,70 @@ export function registerAdminApi(app: Express) {
   app.get("/api/site/content", asyncRoute(async (_req, res) => {
     res.setHeader("Cache-Control", "no-store");
     res.json(await getPublicContent());
+  }));
+
+  app.get("/api/community/comments", asyncRoute(async (_req, res) => {
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    const comments = await db.select({ id: communityComments.id, authorName: communityComments.authorName, body: communityComments.body, createdAt: communityComments.createdAt })
+      .from(communityComments).where(eq(communityComments.status, "approved"))
+      .orderBy(desc(communityComments.createdAt)).limit(100);
+    res.setHeader("Cache-Control", "no-store");
+    res.json({ comments });
+  }));
+
+  app.post("/api/community/comments", asyncRoute(async (req, res) => {
+    if (!canPostComment(req)) {
+      sendError(res, 429, "Já recebemos algumas mensagens deste dispositivo. Tente mais tarde.");
+      return;
+    }
+    const inputBytes = Buffer.byteLength(JSON.stringify(req.body ?? {}), "utf8");
+    const name = typeof req.body?.authorName === "string" ? req.body.authorName.trim() : "";
+    const body = typeof req.body?.body === "string" ? req.body.body.trim() : "";
+    if (inputBytes > 1200 || name.length > 60 || body.length < 2 || body.length > 500) {
+      sendError(res, 400, "Escreva uma mensagem com até 500 caracteres e um nome com até 60 caracteres.");
+      return;
+    }
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    await db.insert(communityComments).values({ authorName: name || "Visitante", body, status: "pending" });
+    res.status(201).json({ success: true, message: "Obrigado. A tua mensagem será publicada depois de ser revista." });
+  }));
+
+  app.get("/api/community/hearts", asyncRoute(async (req, res) => {
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    const hash = visitorHash(req.query.visitor);
+    const [total] = await db.select({ total: count() }).from(communityHearts);
+    const existing = hash ? await db.select({ visitorHash: communityHearts.visitorHash }).from(communityHearts).where(eq(communityHearts.visitorHash, hash)).limit(1) : [];
+    res.setHeader("Cache-Control", "no-store");
+    res.json({ count: Number(total?.total ?? 0), liked: existing.length > 0 });
+  }));
+
+  app.post("/api/community/hearts", asyncRoute(async (req, res) => {
+    const hash = visitorHash(req.body?.visitor);
+    if (!hash) {
+      sendError(res, 400, "Não foi possível identificar esta reacção. Actualize a página e tente novamente.");
+      return;
+    }
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    await db.insert(communityHearts).values({ visitorHash: hash }).onDuplicateKeyUpdate({ set: { visitorHash: hash } });
+    const [total] = await db.select({ total: count() }).from(communityHearts);
+    res.json({ count: Number(total?.total ?? 0), liked: true });
+  }));
+
+  app.delete("/api/community/hearts", asyncRoute(async (req, res) => {
+    const hash = visitorHash(req.body?.visitor);
+    if (!hash) {
+      sendError(res, 400, "Não foi possível identificar esta reacção. Actualize a página e tente novamente.");
+      return;
+    }
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    await db.delete(communityHearts).where(eq(communityHearts.visitorHash, hash));
+    const [total] = await db.select({ total: count() }).from(communityHearts);
+    res.json({ count: Number(total?.total ?? 0), liked: false });
   }));
 
   app.post("/api/admin/login", asyncRoute(async (req, res) => {
@@ -331,6 +430,40 @@ export function registerAdminApi(app: Express) {
       }
     });
     res.json({ success: true, content });
+  }));
+
+  app.get("/api/admin/comments", requireAdmin, asyncRoute(async (_req, res) => {
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    const comments = await db.select().from(communityComments).where(eq(communityComments.status, "pending"))
+      .orderBy(communityComments.createdAt).limit(100);
+    res.setHeader("Cache-Control", "no-store");
+    res.json({ comments });
+  }));
+
+  app.put("/api/admin/comments/:id", requireAdmin, requireCsrf, asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    const status = req.body?.status;
+    if (!Number.isSafeInteger(id) || id < 1 || !["approved", "rejected"].includes(status)) {
+      sendError(res, 400, "Comentário ou decisão inválidos.");
+      return;
+    }
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    await db.update(communityComments).set({ status }).where(eq(communityComments.id, id));
+    res.json({ success: true });
+  }));
+
+  app.delete("/api/admin/comments/:id", requireAdmin, requireCsrf, asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) {
+      sendError(res, 400, "Comentário inválido.");
+      return;
+    }
+    const db = await getDbOrFail(res);
+    if (!db) return;
+    await db.delete(communityComments).where(eq(communityComments.id, id));
+    res.json({ success: true });
   }));
 
   app.post("/api/admin/credentials", requireAdmin, requireCsrf, asyncRoute(async (req, res) => {

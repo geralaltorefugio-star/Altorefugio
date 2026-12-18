@@ -47,3 +47,18 @@ export const adminSessions = mysqlTable("admin_sessions", {
   expiresAt: timestamp("expiresAt").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
+
+/** Mensagens públicas aguardam aprovação do administrador antes de aparecer. */
+export const communityComments = mysqlTable("community_comments", {
+  id: int("id").autoincrement().primaryKey(),
+  authorName: varchar("authorName", { length: 60 }).notNull().default("Visitante"),
+  body: text("body").notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+/** Um coração anónimo por instalação do navegador; só a hash do identificador é guardada. */
+export const communityHearts = mysqlTable("community_hearts", {
+  visitorHash: varchar("visitorHash", { length: 64 }).primaryKey(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});

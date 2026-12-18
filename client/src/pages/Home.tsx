@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowUpRight, BookOpen, HeartHandshake, Moon, Share2, Sparkles, Sun } from "lucide-react";
+import { ArrowUpRight, BookOpen, Heart, HeartHandshake, MessageCircle, Moon, Share2, Sparkles, Sun } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -11,6 +11,13 @@ export function socialDestinations(content: ReturnType<typeof useSiteContent>) {
     { label: "TikTok", href: content.tiktok },
   ].filter((item) => item.href);
 }
+
+const dailyPractices = [
+  { number: "01", title: "Começa com calma", text: "Reserva um minuto para respirar e agradecer antes de começares as tarefas." },
+  { number: "02", title: "Escuta com atenção", text: "Oferece a alguém a tua presença, sem pressa de encontrar uma resposta." },
+  { number: "03", title: "Partilha o bem", text: "Uma palavra de encorajamento pode chegar a alguém no momento certo." },
+  { number: "04", title: "Descansa sem culpa", text: "Faz uma pausa. Cuidar das tuas forças também faz parte do caminho." },
+];
 
 export default function Home() {
   const content = useSiteContent();
@@ -38,17 +45,11 @@ export default function Home() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <Link className="brand" href="/" aria-label={`${content.siteName} — página inicial`}>
-          <img src="/alto-refugio-logo.png" alt={content.siteName} width="1527" height="671" />
-        </Link>
+        <Link className="brand" href="/" aria-label={`${content.siteName} — página inicial`}><img src="/alto-refugio-logo.png" alt={content.siteName} width="1527" height="671" /></Link>
         <nav className="main-nav" aria-label="Navegação principal">
-          <Link href="/">Início</Link><Link href="/sobre">Sobre</Link><Link href="/palavra">Palavra</Link><Link href="/oracoes">Orações</Link><Link href="/reflexoes">Reflexões</Link><Link href="/contacto">Contacto</Link>
+          <Link href="/">Início</Link><Link href="/sobre">Sobre</Link><Link href="/palavra">Palavra</Link><Link href="/oracoes">Orações</Link><Link href="/reflexoes">Reflexões</Link><Link href="/comunidade">Comunidade</Link><Link href="/contacto">Contacto</Link>
         </nav>
-        <div className="header-actions">
-          <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "Activar modo claro" : "Activar modo escuro"} onClick={toggleTheme}>
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-        </div>
+        <div className="header-actions"><button className="theme-toggle" type="button" aria-label={theme === "dark" ? "Activar modo claro" : "Activar modo escuro"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button></div>
       </header>
 
       <main className="main-content">
@@ -56,36 +57,45 @@ export default function Home() {
           <p className="eyebrow"><span className="eyebrow-mark" /> {content.siteName} <span className="eyebrow-divider">/</span> Fé e esperança</p>
           <h1 className="reveal-title">{content.headline}</h1>
           <p className="intro-copy">{content.intro}</p>
-          <div className="intro-actions">
-            <Link className="text-link reveal-button" href="/sobre">Conhece o Alto Refúgio <ArrowUpRight size={15} aria-hidden="true" /></Link>
-            <Link className="share-shortcut reveal-button" href="/partilhar"><Share2 size={14} /> Partilhar</Link>
-          </div>
+          <div className="intro-actions"><Link className="text-link reveal-button" href="/sobre">Conhece o Alto Refúgio <ArrowUpRight size={15} aria-hidden="true" /></Link><Link className="share-shortcut reveal-button" href="/partilhar"><Share2 size={14} /> Partilhar</Link></div>
         </section>
 
         <section className="contact-card reveal-card" aria-labelledby="contact-title">
           <div className="card-topline"><span className="card-label">Estamos por aqui</span><span className="card-index">01</span></div>
           <h2 id="contact-title">Um espaço de<br /><em>fé e acolhimento.</em></h2>
           <a className="phone-number" href={phoneHref} aria-label={`Contactar ${content.phone}`}><span>{content.phone}</span><ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" /></a>
-          <div className="card-rule" />
-          <div className="location-row"><span className="location-icon"><span aria-hidden="true">⌖</span></span><div><span className="location-label">Localização</span><p>{content.address}</p></div></div>
           {socials.length > 0 && <div className="socials"><span className="location-label social-title">Acompanhe as nossas páginas</span><div className="social-buttons">{socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={`${content.siteName} no ${social.label}`}>{social.label}<ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" /></a>)}</div></div>}
         </section>
       </main>
 
-      <section className="faith-scene reveal-scene" aria-label="Uma paisagem tranquila ao nascer do sol">
-        <div className="faith-scene-copy"><p className="scene-kicker">Um instante de silêncio</p><h2>Encontra descanso.<br /><em>Renova a esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div>
-      </section>
+      <section className="faith-scene reveal-scene" aria-label="Paisagem de esperança ao nascer do sol"><div className="faith-scene-copy"><p className="scene-kicker">Um instante de silêncio</p><h2>Encontra descanso.<br /><em>Renova a esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
 
       <section className="faith-content" aria-labelledby="faith-heading">
-        <div className="section-heading"><p className="eyebrow"><span className="eyebrow-mark" /> Um caminho de fé</p><h2 id="faith-heading" className="reveal-title">Palavras que acompanham o teu dia</h2><p>Pequenas leituras e orações para os momentos simples e os dias mais difíceis.</p></div>
+        <div className="section-heading"><p className="eyebrow"><span className="eyebrow-mark" /> Um caminho de fé</p><h2 id="faith-heading" className="reveal-title">Palavras que acompanham o teu dia</h2><p>Leituras, orações e reflexões para os momentos simples e os dias mais difíceis.</p></div>
         <div className="faith-cards">
           <Link className="faith-card reveal-card" href="/palavra"><span className="faith-icon"><BookOpen size={19} /></span><span className="faith-label">LEITURA BÍBLICA</span><h3>Uma palavra para hoje</h3><p>Encontra encorajamento nas Escrituras e leva uma ideia contigo.</p><span className="faith-card-link">Ler palavras <ArrowUpRight size={14} /></span></Link>
           <Link className="faith-card reveal-card" href="/oracoes"><span className="faith-icon"><HeartHandshake size={19} /></span><span className="faith-label">MOMENTO DE ORAÇÃO</span><h3>Orações para o caminho</h3><p>Ora pela tua família, pede força ou agradece por este novo dia.</p><span className="faith-card-link">Encontrar uma oração <ArrowUpRight size={14} /></span></Link>
-          <Link className="faith-card reveal-card" href="/reflexoes"><span className="faith-icon"><Sparkles size={19} /></span><span className="faith-label">PAUSA E REFLEXÃO</span><h3>Um pouco de silêncio</h3><p>Três perguntas simples para olhar para o dia com mais esperança.</p><span className="faith-card-link">Reflectir <ArrowUpRight size={14} /></span></Link>
+          <Link className="faith-card reveal-card" href="/reflexoes"><span className="faith-icon"><Sparkles size={19} /></span><span className="faith-label">PAUSA E REFLEXÃO</span><h3>Um pouco de silêncio</h3><p>Perguntas simples para olhar para o dia com mais esperança.</p><span className="faith-card-link">Reflectir <ArrowUpRight size={14} /></span></Link>
         </div>
-        <p className="faith-verse">Uma pausa, uma oração, um novo começo.</p>
       </section>
 
+      <section className="editorial-feature bible-feature">
+        <div className="editorial-image reveal-card"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-1.webp" alt="Bíblia aberta à luz tranquila da manhã" loading="lazy" /></div>
+        <div className="editorial-copy"><p className="eyebrow"><span className="eyebrow-mark" /> PARA LER COM CALMA</p><h2 className="reveal-title">A esperança também cresce no silêncio.</h2><p>Uma passagem lida devagar pode abrir espaço para uma pergunta, uma oração ou uma nova forma de olhar para o dia.</p><blockquote>“Entrega o teu caminho ao Senhor; confia nele.”<cite>Salmo 37:5</cite></blockquote><Link className="text-link" href="/palavra">Escolher uma leitura <ArrowUpRight size={15} /></Link></div>
+      </section>
+
+      <section className="prayer-feature">
+        <div className="prayer-feature-copy"><p className="eyebrow"><span className="eyebrow-mark" /> UMA ORAÇÃO SIMPLES</p><h2 className="reveal-title">Para os dias em que faltam palavras.</h2><p>“Senhor, acompanha-me hoje. Dá-me serenidade para aceitar o que não posso mudar, coragem para fazer o que está ao meu alcance e um coração atento a quem caminha comigo. Ámen.”</p><Link className="window-action" href="/oracoes">Ler mais orações <ArrowUpRight size={15} /></Link></div>
+        <div className="prayer-image reveal-card"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-2.webp" alt="Mãos juntas num momento de oração" loading="lazy" /></div>
+      </section>
+
+      <section className="daily-practices" aria-labelledby="practice-heading"><div className="section-heading"><p className="eyebrow"><span className="eyebrow-mark" /> PEQUENOS GESTOS</p><h2 id="practice-heading" className="reveal-title">A fé também se vive no dia-a-dia.</h2><p>Quatro formas simples de levar esperança para os encontros de cada dia.</p></div><div className="practice-grid">{dailyPractices.map((item) => <article className="practice-card reveal-card" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
+
+      <section className="hope-banner reveal-scene"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-3.webp" alt="Caminho verde iluminado pela luz do fim da tarde" loading="lazy" /><div><p className="scene-kicker">CONTINUA A CAMINHAR</p><h2>Um passo de cada vez.<br /><em>Com esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
+
+      <section className="community-invite"><div className="community-invite-icon"><Heart size={20} /></div><div><p className="eyebrow"><span className="eyebrow-mark" /> PARTILHA COM RESPEITO</p><h2>Uma palavra tua pode encorajar alguém.</h2><p>Lê as mensagens da comunidade ou deixa uma saudação para outra pessoa.</p></div><Link className="window-action" href="/comunidade">Visitar a comunidade <MessageCircle size={15} /></Link></section>
+
+      <p className="faith-verse">Uma pausa, uma oração, um novo começo.</p>
       <footer className="site-footer"><span>{content.siteName}</span><span className="footer-note">Fé, esperança e acolhimento.</span><span>© {new Date().getFullYear()}</span></footer>
     </div>
   );

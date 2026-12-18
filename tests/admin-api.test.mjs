@@ -53,10 +53,13 @@ const edited = {
   intro: "Alteração temporária apenas na base isolada.",
   about: "Conteúdo de teste.",
   phone: "+244 933761017",
-  address: "Morada por confirmar",
   facebook: "https://www.facebook.com/altorefugio.ao",
   instagram: "https://www.instagram.com/altorefugio",
   tiktok: "https://www.tiktok.com/@altorefugio",
+  donationRecipient: "",
+  donationBank: "",
+  donationIban: "",
+  donationReference: "",
 };
 const invalid = await request("/api/admin/content", {
   method: "PUT",
@@ -75,6 +78,45 @@ assert.equal(saved.body.content.headline, edited.headline);
 const readBack = await request("/api/site/content");
 assert.equal(readBack.body.headline, edited.headline);
 
+const invalidIban = await request("/api/admin/content", {
+  method: "PUT",
+  headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
+  body: JSON.stringify({ ...edited, donationIban: "AO000000" }),
+}, cookie);
+assert.equal(invalidIban.response.status, 400);
+
+const communityBefore = await request("/api/community/comments");
+assert.equal(communityBefore.response.status, 200);
+assert.equal(communityBefore.body.comments.length, 0);
+const submitted = await request("/api/community/comments", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ authorName: "Visitante", body: "Que esta palavra leve esperança." }),
+});
+assert.equal(submitted.response.status, 201);
+const hiddenUntilApproved = await request("/api/community/comments");
+assert.equal(hiddenUntilApproved.body.comments.length, 0);
+const pending = await request("/api/admin/comments", {}, cookie);
+assert.equal(pending.response.status, 200);
+assert.equal(pending.body.comments.length, 1);
+const commentId = pending.body.comments[0].id;
+const approved = await request(`/api/admin/comments/${commentId}`, {
+  method: "PUT",
+  headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
+  body: JSON.stringify({ status: "approved" }),
+}, cookie);
+assert.equal(approved.response.status, 200);
+assert.equal((await request("/api/community/comments")).body.comments.length, 1);
+
+const visitor = "5d572e0d-9a23-4ea2-8b94-520b527e203c";
+const liked = await request("/api/community/hearts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ visitor }) });
+assert.equal(liked.response.status, 200);
+assert.equal(liked.body.count, 1);
+const likedAgain = await request("/api/community/hearts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ visitor }) });
+assert.equal(likedAgain.body.count, 1);
+const unliked = await request("/api/community/hearts", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ visitor }) });
+assert.equal(unliked.body.count, 0);
+
 const logout = await request("/api/admin/logout", {
   method: "POST",
   headers: { "X-CSRF-Token": csrfToken },
@@ -82,4 +124,4 @@ const logout = await request("/api/admin/logout", {
 assert.equal(logout.response.status, 200);
 const afterLogout = await request("/api/admin/me", {}, cookie);
 assert.equal(afterLogout.response.status, 401);
-console.log("Admin API isolated flow passed: bootstrap, auth, CSRF, validation, CMS read-back, logout.");
+console.log("Isolated flows passed: admin auth/CSRF/CMS, IBAN validation, comment moderation and heart reactions.");

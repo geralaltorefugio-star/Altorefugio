@@ -8,10 +8,14 @@
 - Reduzir a escala tipográfica: títulos contidos e texto corrido de dimensão confortável, com escala adaptável a telemóvel.
 - Incluir o telefone **+244 933761017** em todos os pontos de contacto, com ligação `tel:+244933761017`.
 - Apresentar botões para Facebook (`facebook.com/altorefugio.ao`), Instagram (`instagram.com/altorefugio`) e TikTok (`tiktok.com/@altorefugio`). Os nomes de utilizador do Instagram e TikTok são uma interpretação provisória de «/Alto Refúgio».
-- Mostrar a localização como **«Morada por confirmar»**, sem inventar endereço, mapa ou instruções.
+- Não apresentar endereço, mapa nem localização no site.
 - Construir uma experiência responsiva, clara e rápida, mantendo o projecto, domínio e recursos Manus existentes.
 - Enriquecer a página com conteúdo cristão em português de Angola: passagens de referência, reflexões e orações originais, sem inventar citações bíblicas.
 - Criar janelas navegáveis próprias para Palavra, Orações e Reflexões; menus e botões internos usam rotas, não âncoras de scroll.
 - Animar títulos, entrada do logótipo, cartões e botões com moderação; respeitar a preferência de movimento reduzido do dispositivo.
 - Retirar o botão de chamada destacado do cabeçalho; manter o telefone acessível na área de contacto.
+- Alongar a página inicial com mais leituras, orações, práticas diárias e imagens diversas da mesma linguagem visual.
+- Disponibilizar uma área de comunidade com reacção de coração e comentários. Comentários públicos só aparecem após aprovação administrativa.
+- Criar uma janela separada «Ajuda a comunidade a crescer», acessível a partir da comunidade e não como chamada principal na página inicial.
+- Mostrar titular, banco e IBAN apenas quando forem fornecidos pelo responsável e validados; nunca inventar dados bancários. Indicar que o apoio é voluntário.
 - A página antiga permanece intacta; esta é uma nova versão editável e independente.

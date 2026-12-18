@@ -15,6 +15,13 @@
       "when": 1797605328999,
       "tag": "0001_flimsy_santa_claus",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797607527320,
+      "tag": "0002_bored_human_cannonball",
+      "breakpoints": true
     }
   ]
 }

@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Admin from "./pages/Admin";
 import { AboutWindow, ContactWindow, QrWindow, ShareWindow } from "./pages/PublicWindows";
 import { PrayerWindow, ReflectionWindow, WordWindow } from "./pages/SpiritualWindows";
+import { CommunityWindow, SupportWindow } from "./pages/CommunityWindows";
 
 // NOTE: About pages
 // - When the app has many pages, lazy-load them instead of importing each one above:
@@ -27,6 +28,8 @@ function Router() {
       <Route path={"/palavra"} component={WordWindow} />
       <Route path={"/oracoes"} component={PrayerWindow} />
       <Route path={"/reflexoes"} component={ReflectionWindow} />
+      <Route path={"/comunidade"} component={CommunityWindow} />
+      <Route path={"/apoio"} component={SupportWindow} />
       <Route path={"/admin"} component={Admin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

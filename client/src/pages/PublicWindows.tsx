@@ -70,8 +70,6 @@ export function ContactWindow() {
       <div className="window-contact-card">
         <span className="location-label">Telefone</span>
         <a href={phoneHref} className="window-phone">{content.phone}<ArrowUpRight size={17} /></a>
-        <span className="location-label">Localização</span>
-        <p>{content.address}</p>
       </div>
       <div className="window-socials">
         <span className="location-label">Redes sociais</span>
