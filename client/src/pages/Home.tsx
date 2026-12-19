@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { ArrowUpRight, BookOpen, Heart, HeartHandshake, MessageCircle, Moon, Share2, Sparkles, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Moon, Share2, Sparkles, Sun, X } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -24,6 +24,7 @@ export default function Home() {
   const { theme, toggleTheme } = useTheme();
   const phoneHref = `tel:${content.phone.replace(/[^+\d]/g, "")}`;
   const socials = socialDestinations(content);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(".reveal-title, .reveal-card, .reveal-button, .reveal-scene");
@@ -45,9 +46,10 @@ export default function Home() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <Link className="brand" href="/" aria-label={`${content.siteName} — página inicial`}><img src="/alto-refugio-logo.png" alt={content.siteName} width="1527" height="671" /></Link>
-        <nav className="main-nav" aria-label="Navegação principal">
-          <Link href="/">Início</Link><Link href="/sobre">Sobre</Link><Link href="/palavra">Palavra</Link><Link href="/oracoes">Orações</Link><Link href="/reflexoes">Reflexões</Link><Link href="/comunidade">Comunidade</Link><Link href="/contacto">Contacto</Link>
+        <Link className="brand" href="/" aria-label={`${content.siteName} — página inicial`}><img src="/alto-refugio-logo-transparent.png" alt={content.siteName} width="1527" height="671" /></Link>
+        <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
+        <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Navegação principal">
+          <Link onClick={() => setMenuOpen(false)} href="/">Início</Link><Link onClick={() => setMenuOpen(false)} href="/sobre">Sobre</Link><Link onClick={() => setMenuOpen(false)} href="/palavra">Palavra</Link><Link onClick={() => setMenuOpen(false)} href="/oracoes">Orações</Link><Link onClick={() => setMenuOpen(false)} href="/reflexoes">Reflexões</Link><Link onClick={() => setMenuOpen(false)} href="/comunidade">Comunidade</Link><Link onClick={() => setMenuOpen(false)} href="/contacto">Contacto</Link>
         </nav>
         <div className="header-actions"><button className="theme-toggle" type="button" aria-label={theme === "dark" ? "Activar modo claro" : "Activar modo escuro"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button></div>
       </header>
@@ -61,7 +63,7 @@ export default function Home() {
         </section>
 
         <section className="contact-card reveal-card" aria-labelledby="contact-title">
-          <div className="card-topline"><span className="card-label">Estamos por aqui</span><span className="card-index">01</span></div>
+          <div className="card-topline"><span className="card-label">Estamos por aqui</span></div>
           <h2 id="contact-title">Um espaço de<br /><em>fé e acolhimento.</em></h2>
           <a className="phone-number" href={phoneHref} aria-label={`Contactar ${content.phone}`}><span>{content.phone}</span><ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" /></a>
           {socials.length > 0 && <div className="socials"><span className="location-label social-title">Acompanhe as nossas páginas</span><div className="social-buttons">{socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={`${content.siteName} no ${social.label}`}>{social.label}<ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" /></a>)}</div></div>}
