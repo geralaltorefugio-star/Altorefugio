@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Moon, Share2, Sparkles, Sun, Monitor, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Moon, Sparkles, Sun, Monitor, X } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -76,7 +76,7 @@ export default function Home() {
           <p className="eyebrow"><span className="eyebrow-mark" /> {content.siteName} <span className="eyebrow-divider">/</span> Fé e esperança</p>
           <h1 className="reveal-title">{content.headline}</h1>
           <p className="intro-copy">{content.intro}</p>
-          <div className="intro-actions"><Link className="text-link reveal-button" href="/sobre">Conhece o Alto Refúgio <ArrowUpRight size={15} aria-hidden="true" /></Link><Link className="share-shortcut reveal-button" href="/partilhar"><Share2 size={14} /> Partilhar</Link></div>
+          <div className="intro-actions"><Link className="text-link reveal-button" href="/sobre">Conhece o Alto Refúgio <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
         </section>
 
       </main>
