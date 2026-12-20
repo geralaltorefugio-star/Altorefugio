@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight, Copy, Download, QrCode, Share2 } from "lucide-
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
 import { useSiteContent } from "@/hooks/useSiteContent";
-import Home, { socialDestinations } from "./Home";
+import Home, { ContactDetails } from "./Home";
 
 export const OFFICIAL_SITE_URL = "https://altorefugio-5pqruxzq.manus.space";
 
@@ -25,7 +25,7 @@ async function copySiteLink() {
   toast.success("Link copiado.");
 }
 
-export function WindowFrame({ title, eyebrow, children }: { title: string; eyebrow: string; children: ReactNode }) {
+export function WindowFrame({ title, eyebrow, children, className = "" }: { title: string; eyebrow: string; children: ReactNode; className?: string }) {
   const [, navigate] = useLocation();
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -36,7 +36,7 @@ export function WindowFrame({ title, eyebrow, children }: { title: string; eyebr
     <>
     <div className="route-underlay" aria-hidden="true"><Home /></div>
     <div className="window-scrim">
-      <section className="page-window" role="dialog" aria-modal="true" aria-labelledby="window-title">
+      <section className={`page-window${className ? ` ${className}` : ""}`} role="dialog" aria-modal="true" aria-labelledby="window-title">
         <button className="window-back" type="button" onClick={() => navigate("/")}><ArrowLeft size={17} /> Voltar</button>
         <div className="window-content">
           <p className="eyebrow"><span className="eyebrow-mark" /> {eyebrow}</p>
@@ -57,26 +57,18 @@ export function AboutWindow() {
         <p>{content.about}</p>
         <p>Para informações adicionais, fale directamente connosco. Os dados publicados nesta página podem ser actualizados pela administração do site.</p>
       </div>
-      <Link className="window-action" href="/contacto">Ver contactos <ArrowUpRight size={15} /></Link>
+      <div className="window-contact-section">
+        <h2>Telefone e redes sociais</h2>
+        <ContactDetails />
+      </div>
     </WindowFrame>
   );
 }
 
 export function ContactWindow() {
-  const content = useSiteContent();
-  const phoneHref = `tel:${content.phone.replace(/[^+\d]/g, "")}`;
   return (
     <WindowFrame title="Contacte-nos" eyebrow="Alto Refúgio / Contacto">
-      <div className="window-contact-card">
-        <span className="location-label">Telefone</span>
-        <a href={phoneHref} className="window-phone">{content.phone}<ArrowUpRight size={17} /></a>
-      </div>
-      <div className="window-socials">
-        <span className="location-label">Redes sociais</span>
-        {socialDestinations(content).map((social) => (
-          <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label}<ArrowUpRight size={14} /></a>
-        ))}
-      </div>
+      <ContactDetails />
     </WindowFrame>
   );
 }

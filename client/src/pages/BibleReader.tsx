@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Minus, Plus, Search } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight, Minus, Plus, Search } from "lucide-react";
+import { WindowFrame } from "./PublicWindows";
 
 type ApiBook = { id: string; name: string; url: string };
 type ApiVerse = { book_id: string; book: string; book_name?: string; chapter: number; verse: number; text: string };
@@ -51,7 +52,6 @@ export default function BibleReader() {
   const bookCache = useRef(new Map<string, number[]>());
 
   useEffect(() => {
-    document.title = "Abrir Bíblia | Alto Refúgio";
     const controller = new AbortController();
     void getJson<BookCatalog>(`${API_ROOT}/data/${TRANSLATION}`, controller.signal)
       .then((data) => {
@@ -157,16 +157,10 @@ export default function BibleReader() {
     if (nextChapter) changeChapter(String(nextChapter));
   };
 
-  return <main className="bible-page">
-    <header className="bible-header">
-      <a className="bible-logo" href="/" aria-label="Voltar ao Alto Refúgio"><img src="/alto-refugio-logo.png" alt="Alto Refúgio" /></a>
-      <a className="bible-home-link" href="/"><ArrowLeft size={15} /> Alto Refúgio</a>
-    </header>
+  return <WindowFrame title="Abrir Bíblia" eyebrow="Leitura directa da Bíblia" className="bible-window">
     <div className="bible-main">
       <section className="bible-intro">
-        <p className="eyebrow"><span className="eyebrow-mark" /> LEITURA DIRECTA DA BÍBLIA</p>
-        <h1><BookOpen size={31} strokeWidth={1.5} /> Abrir Bíblia</h1>
-        <p>Escolhe um livro, capítulo e versículo ou pesquisa uma referência. O texto é carregado da API, sem geração por IA.</p>
+        <p><BookOpen size={17} aria-hidden="true" /> Escolhe um livro, capítulo e versículo ou pesquisa uma referência. O texto é carregado da API, sem geração por IA.</p>
       </section>
 
       <section className="bible-search-panel" aria-label="Pesquisar passagem bíblica">
@@ -197,5 +191,5 @@ export default function BibleReader() {
 
       <footer className="bible-source">Tradução: <strong>Almeida Revista e Corrigida (1911)</strong> · Fonte: <a href="https://bible-api.com/" target="_blank" rel="noreferrer">bible-api.com</a> · Texto de domínio público.</footer>
     </div>
-  </main>;
+  </WindowFrame>;
 }

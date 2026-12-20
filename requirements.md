@@ -6,12 +6,13 @@
 - Aplicar uma paleta bordô profunda e marfim, retirada visualmente do logótipo, com contrastes acessíveis.
 - Usar títulos serifados elegantes inspirados na tipografia do logótipo e texto corrido numa sans-serif legível.
 - Reduzir a escala tipográfica: títulos contidos e texto corrido de dimensão confortável, com escala adaptável a telemóvel.
-- Incluir o telefone **+244 933761017** em todos os pontos de contacto, com ligação `tel:+244933761017`.
+- Incluir o telefone **+244 933761017** no fim da página inicial e também na janela «Sobre», com ligação `tel:+244933761017`.
 - Apresentar botões para Facebook (`facebook.com/altorefugio.ao`), Instagram (`instagram.com/altorefugio`) e TikTok (`tiktok.com/@altorefugio`). Os nomes de utilizador do Instagram e TikTok são uma interpretação provisória de «/Alto Refúgio».
+- Mostrar os links das redes sociais junto ao telefone no fim da página inicial e também na janela «Sobre».
 - Não apresentar endereço, mapa nem localização no site.
 - Construir uma experiência responsiva, clara e rápida, mantendo o projecto, domínio e recursos Manus existentes.
 - Enriquecer a página com conteúdo cristão em português de Angola: passagens de referência, reflexões e orações originais, sem inventar citações bíblicas.
-- Criar janelas navegáveis próprias para Palavra, Orações e Reflexões; menus e botões internos usam rotas, não âncoras de scroll.
+- Criar janelas navegáveis próprias para Palavra, Orações, Reflexões e Bíblia; menus e botões internos usam rotas, não âncoras de scroll nem novas abas.
 - Animar títulos, entrada do logótipo, cartões e botões com moderação; respeitar a preferência de movimento reduzido do dispositivo.
 - Retirar o botão de chamada destacado do cabeçalho; manter o telefone acessível na área de contacto.
 - Alongar a página inicial com mais leituras, orações, práticas diárias e imagens diversas da mesma linguagem visual.
@@ -19,3 +20,4 @@
 - Criar uma janela separada «Ajuda a comunidade a crescer», acessível a partir da comunidade e não como chamada principal na página inicial.
 - Mostrar titular, banco e IBAN apenas quando forem fornecidos pelo responsável e validados; nunca inventar dados bancários. Indicar que o apoio é voluntário.
 - A página antiga permanece intacta; esta é uma nova versão editável e independente.
+- O item «Bíblia» do menu abre o leitor como janela dentro do site, na mesma aba; o texto bíblico continua a vir da API real `bible-api.com`, na versão `arc1911`, sem geração por IA.

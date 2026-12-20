@@ -12,6 +12,24 @@ export function socialDestinations(content: ReturnType<typeof useSiteContent>) {
   ].filter((item) => item.href);
 }
 
+export function ContactDetails({ home = false }: { home?: boolean }) {
+  const content = useSiteContent();
+  const phoneHref = `tel:${content.phone.replace(/[^+\d]/g, "")}`;
+  const socials = socialDestinations(content);
+
+  return <>
+    <div className={home ? "home-contact-phone" : "window-contact-card"}>
+      <span className="location-label">Telefone</span>
+      <a href={phoneHref} className={home ? "phone-number" : "window-phone"}>{content.phone}<ArrowUpRight size={17} aria-hidden="true" /></a>
+    </div>
+    <div className={home ? "socials" : "window-socials"}>
+      <span className={home ? "location-label social-title" : "location-label"}>Acompanhe as nossas páginas</span>
+      {home ? <div className="social-buttons">{socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={`${content.siteName} no ${social.label}`}>{social.label}<ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" /></a>)}</div>
+        : socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
+    </div>
+  </>;
+}
+
 const dailyPractices = [
   { number: "01", title: "Começa com calma", text: "Reserva um minuto para respirar e agradecer antes de começares as tarefas." },
   { number: "02", title: "Escuta com atenção", text: "Oferece a alguém a tua presença, sem pressa de encontrar uma resposta." },
@@ -22,8 +40,6 @@ const dailyPractices = [
 export default function Home() {
   const content = useSiteContent();
   const { theme, toggleTheme } = useTheme();
-  const phoneHref = `tel:${content.phone.replace(/[^+\d]/g, "")}`;
-  const socials = socialDestinations(content);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -49,7 +65,7 @@ export default function Home() {
         <Link className="brand" href="/" aria-label={`${content.siteName} — página inicial`}><img src="/alto-refugio-logo-transparent.png" alt={content.siteName} width="1527" height="671" /></Link>
         <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Navegação principal">
-          <Link onClick={() => setMenuOpen(false)} href="/">Início</Link><Link onClick={() => setMenuOpen(false)} href="/sobre">Sobre</Link><Link onClick={() => setMenuOpen(false)} href="/palavra">Palavra</Link><Link onClick={() => setMenuOpen(false)} href="/oracoes">Orações</Link><Link onClick={() => setMenuOpen(false)} href="/reflexoes">Reflexões</Link><Link onClick={() => setMenuOpen(false)} href="/comunidade">Comunidade</Link><Link onClick={() => setMenuOpen(false)} href="/contacto">Contacto</Link>
+          <Link onClick={() => setMenuOpen(false)} href="/">Início</Link><Link onClick={() => setMenuOpen(false)} href="/sobre">Sobre</Link><Link onClick={() => setMenuOpen(false)} href="/palavra">Palavra</Link><Link onClick={() => setMenuOpen(false)} href="/oracoes">Orações</Link><Link onClick={() => setMenuOpen(false)} href="/reflexoes">Reflexões</Link><Link onClick={() => setMenuOpen(false)} href="/comunidade">Comunidade</Link><Link onClick={() => setMenuOpen(false)} href="/contacto">Contacto</Link><Link onClick={() => setMenuOpen(false)} href="/biblia">Bíblia</Link>
         </nav>
         <div className="header-actions"><button className="theme-toggle" type="button" aria-label={theme === "dark" ? "Activar modo claro" : "Activar modo escuro"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button></div>
       </header>
@@ -62,12 +78,6 @@ export default function Home() {
           <div className="intro-actions"><Link className="text-link reveal-button" href="/sobre">Conhece o Alto Refúgio <ArrowUpRight size={15} aria-hidden="true" /></Link><Link className="share-shortcut reveal-button" href="/partilhar"><Share2 size={14} /> Partilhar</Link></div>
         </section>
 
-        <section className="contact-card reveal-card" aria-labelledby="contact-title">
-          <div className="card-topline"><span className="card-label">Estamos por aqui</span></div>
-          <h2 id="contact-title">Um espaço de<br /><em>fé e acolhimento.</em></h2>
-          <a className="phone-number" href={phoneHref} aria-label={`Contactar ${content.phone}`}><span>{content.phone}</span><ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" /></a>
-          {socials.length > 0 && <div className="socials"><span className="location-label social-title">Acompanhe as nossas páginas</span><div className="social-buttons">{socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={`${content.siteName} no ${social.label}`}>{social.label}<ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" /></a>)}</div></div>}
-        </section>
       </main>
 
       <section className="faith-scene reveal-scene" aria-label="Paisagem de esperança ao nascer do sol"><div className="faith-scene-copy"><p className="scene-kicker">Um instante de silêncio</p><h2>Encontra descanso.<br /><em>Renova a esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
@@ -98,6 +108,13 @@ export default function Home() {
       <section className="community-invite"><div className="community-invite-icon"><Heart size={20} /></div><div><p className="eyebrow"><span className="eyebrow-mark" /> PARTILHA COM RESPEITO</p><h2>Uma palavra tua pode encorajar alguém.</h2><p>Lê as mensagens da comunidade ou deixa uma saudação para outra pessoa.</p></div><Link className="window-action" href="/comunidade">Visitar a comunidade <MessageCircle size={15} /></Link></section>
 
       <p className="faith-verse">Uma pausa, uma oração, um novo começo.</p>
+      <section className="home-contact" aria-labelledby="contact-title">
+        <div className="contact-card reveal-card">
+          <div className="card-topline"><span className="card-label">Estamos por aqui</span></div>
+          <h2 id="contact-title">Um espaço de<br /><em>fé e acolhimento.</em></h2>
+          <ContactDetails home />
+        </div>
+      </section>
       <footer className="site-footer"><span>{content.siteName}</span><span className="footer-note">Fé, esperança e acolhimento.</span><span>© {new Date().getFullYear()}</span></footer>
     </div>
   );
