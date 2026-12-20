@@ -363,38 +363,53 @@ a:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
   .bible-chapter-navigation { width: 100%; justify-content: space-between; }
 }
 
-/* O tema escuro cobre o site inteiro; o modo automático activa esta classe conforme o sistema. */
-html.dark { color-scheme: dark; background: #111111; }
-html.dark body, html.dark .site-shell { color: #f5f3f1; background: #111111; }
-html.dark .site-header, html.dark .main-nav, html.dark .contact-card,
-html.dark .faith-card, html.dark .devotional-item, html.dark .prayer-card,
-html.dark .practice-card, html.dark .community-invite, html.dark .window-scrim .page-window,
-html.dark .bible-search-panel, html.dark .bible-reading, html.dark .window-contact-card,
-html.dark .admin-box, html.dark .admin-dashboard, html.dark .admin-panel,
-html.dark .admin-summary article, html.dark .admin-donation-fields,
-html.dark .support-purpose, html.dark .donation-pending, html.dark .donation-details,
-html.dark .heart-panel, html.dark .reflection-lead, html.dark .qr-card { color: #f2eeee; background-color: #1b191a; }
-html.dark .site-footer, html.dark .page-window, html.dark .bible-reading,
-html.dark .contact-card, html.dark .faith-card, html.dark .devotional-item,
-html.dark .prayer-card, html.dark .practice-card, html.dark .community-invite,
-html.dark .window-contact-card, html.dark .bible-search-panel { border-color: #484144; }
-html.dark .intro h1, html.dark .intro-copy, html.dark .section-heading h2,
-html.dark .section-heading > p:last-child, html.dark .faith-card h3,
-html.dark .faith-card p, html.dark .devotional-item h2, html.dark .devotional-item > p:not(.devotional-reference),
-html.dark .prayer-card h2, html.dark .prayer-card p, html.dark .practice-card h3,
-html.dark .practice-card p, html.dark .faith-verse, html.dark .community-invite h2,
-html.dark .community-invite p:last-child, html.dark .window-content > h1,
-html.dark .window-copy, html.dark .window-intro, html.dark .official-link,
-html.dark .bible-intro p, html.dark .bible-reading-heading h2, html.dark .bible-verses,
-html.dark .bible-status, html.dark .bible-source, html.dark .phone-number,
-html.dark .window-phone, html.dark .site-footer, html.dark .footer-note { color: #f2eeee; }
-html.dark .main-nav a, html.dark .text-link, html.dark .window-action,
-html.dark .window-socials a, html.dark .share-option, html.dark .bible-source a,
-html.dark .bible-chapter-navigation button, html.dark .bible-font-controls button { color: #e8c4c8; }
-html.dark .bible-search-row input, html.dark .bible-select-grid select,
-html.dark .admin-form input, html.dark .admin-form textarea,
-html.dark .community-form input, html.dark .community-form textarea { color: #f2eeee; background: #242123; border-color: #51494c; }
+/* Clássico mantém a paleta de marca já usada no site; personalizado reutiliza os mesmos tokens. */
+html.custom { --wine: var(--custom-primary, #1a0003); --wine-soft: var(--custom-primary-soft, #3d1118); --rose: var(--custom-accent, #b58b82); --line: color-mix(in srgb, var(--wine) 18%, transparent); }
+.appearance-control { position: relative; }
+.appearance-panel { position: absolute; z-index: 50; top: calc(100% + 10px); right: 0; width: min(320px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: #111; box-shadow: 0 14px 40px #1a000326; }
+.appearance-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.appearance-panel-heading h2 { margin: 0; font-size: 1rem; color: var(--wine); }
+.appearance-close { display: grid; place-items: center; border: 0; background: transparent; color: inherit; padding: 5px; cursor: pointer; }
+.appearance-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.appearance-mode { border: 1px solid var(--line); border-radius: 9px; padding: 9px 8px; background: #fff; color: #222; cursor: pointer; font: inherit; }
+.appearance-mode.is-active { color: #fff; border-color: var(--wine); background: var(--wine); }
+.appearance-colors { display: grid; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.appearance-colors label { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #222; font-size: .9rem; }
+.appearance-colors input[type="color"] { width: 44px; height: 32px; padding: 2px; border: 1px solid #d5d0d1; border-radius: 6px; background: #fff; cursor: pointer; }
+.appearance-reset { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: transparent; color: var(--wine); cursor: pointer; font: inherit; font-size: .85rem; }
+html.dark { color-scheme: dark; background: #111; }
+html.dark body, html.dark .site-shell { color: #f5f3f1; background: #111; }
+html.dark .site-header, html.dark .main-nav, html.dark .contact-card, html.dark .faith-card,
+html.dark .devotional-item, html.dark .prayer-card, html.dark .practice-card,
+html.dark .community-invite, html.dark .window-scrim .page-window, html.dark .bible-search-panel,
+html.dark .bible-reading, html.dark .window-contact-card, html.dark .admin-box,
+html.dark .admin-dashboard, html.dark .admin-panel, html.dark .admin-summary article,
+html.dark .admin-donation-fields, html.dark .support-purpose, html.dark .donation-pending,
+html.dark .donation-details, html.dark .heart-panel, html.dark .reflection-lead, html.dark .qr-card,
+html.dark .appearance-panel { color: #f2eeee; background-color: #1b191a; }
+html.dark .site-footer, html.dark .page-window, html.dark .bible-reading, html.dark .contact-card,
+html.dark .faith-card, html.dark .devotional-item, html.dark .prayer-card, html.dark .practice-card,
+html.dark .community-invite, html.dark .window-contact-card, html.dark .bible-search-panel { border-color: #484144; }
+html.dark .intro h1, html.dark .intro-copy, html.dark .section-heading h2, html.dark .section-heading > p:last-child,
+html.dark .faith-card h3, html.dark .faith-card p, html.dark .devotional-item h2,
+html.dark .devotional-item > p:not(.devotional-reference), html.dark .prayer-card h2, html.dark .prayer-card p,
+html.dark .practice-card h3, html.dark .practice-card p, html.dark .faith-verse,
+html.dark .community-invite h2, html.dark .community-invite p:last-child, html.dark .window-content > h1,
+html.dark .window-copy, html.dark .window-intro, html.dark .official-link, html.dark .bible-intro p,
+html.dark .bible-reading-heading h2, html.dark .bible-verses, html.dark .bible-status,
+html.dark .bible-source, html.dark .phone-number, html.dark .window-phone, html.dark .site-footer,
+html.dark .footer-note, html.dark .appearance-panel-heading h2, html.dark .appearance-colors label { color: #f2eeee; }
+html.dark .main-nav a, html.dark .text-link, html.dark .window-action, html.dark .window-socials a,
+html.dark .share-option, html.dark .bible-source a, html.dark .bible-chapter-navigation button,
+html.dark .bible-font-controls button { color: #e8c4c8; }
+html.dark .bible-search-row input, html.dark .bible-select-grid select, html.dark .admin-form input,
+html.dark .admin-form textarea, html.dark .community-form input, html.dark .community-form textarea { color: #f2eeee; background: #242123; border-color: #51494c; }
 html.dark .menu-toggle, html.dark .theme-toggle, html.dark .bible-chapter-navigation button,
 html.dark .bible-font-controls button, html.dark .window-back { color: #f2eeee; background: #242123; border-color: #51494c; }
 html.dark .social-buttons a { color: #e8c4c8; border-color: #986b73; }
 html.dark .bible-reading-heading { border-color: #484144; }
+html.dark .appearance-mode { color: #f2eeee; border-color: #51494c; background: #242123; }
+html.dark .appearance-mode.is-active { border-color: #e8c4c8; background: #63363d; }
+html.dark .appearance-close, html.dark .appearance-reset { color: #f2eeee; }
+html.dark .appearance-reset { border-color: #51494c; }
+@media (max-width: 520px) { .appearance-panel { right: -4px; } }

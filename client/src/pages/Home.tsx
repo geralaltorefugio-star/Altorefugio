@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Moon, Sparkles, Sun, Monitor, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Palette, RotateCcw, Sparkles, X } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -39,9 +39,9 @@ const dailyPractices = [
 
 export default function Home() {
   const content = useSiteContent();
-  const { theme, resolvedTheme, toggleTheme } = useTheme();
-  const nextThemeLabel = theme === "light" ? "escuro" : theme === "dark" ? "automático" : "claro";
+  const { theme, setTheme, customColors, setCustomColors, resetCustomColors } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(".reveal-title, .reveal-card, .reveal-button, .reveal-scene");
@@ -68,7 +68,20 @@ export default function Home() {
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Navegação principal">
           <Link onClick={() => setMenuOpen(false)} href="/">Início</Link><Link onClick={() => setMenuOpen(false)} href="/sobre">Sobre</Link><Link onClick={() => setMenuOpen(false)} href="/palavra">Palavra</Link><Link onClick={() => setMenuOpen(false)} href="/oracoes">Orações</Link><Link onClick={() => setMenuOpen(false)} href="/reflexoes">Reflexões</Link><Link onClick={() => setMenuOpen(false)} href="/comunidade">Comunidade</Link><Link onClick={() => setMenuOpen(false)} href="/contacto">Contacto</Link><Link onClick={() => setMenuOpen(false)} href="/biblia">Bíblia</Link>
         </nav>
-        <div className="header-actions"><button className="theme-toggle" type="button" aria-label={`Tema ${theme === "system" ? "automático" : theme === "dark" ? "escuro" : "claro"}; activar modo ${nextThemeLabel}`} title={`Tema ${theme === "system" ? "automático" : theme === "dark" ? "escuro" : "claro"} — clicar para modo ${nextThemeLabel}`} onClick={toggleTheme}>{theme === "system" ? <Monitor size={16} /> : resolvedTheme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button></div>
+        <div className="header-actions appearance-control">
+          <button className="theme-toggle" type="button" aria-label="Abrir modos de aparência" aria-expanded={appearanceOpen} aria-controls="appearance-panel" title="Personalizar aparência" onClick={() => setAppearanceOpen((open) => !open)}><Palette size={17} /></button>
+          {appearanceOpen && <section className="appearance-panel" id="appearance-panel" aria-label="Modos de aparência">
+            <div className="appearance-panel-heading"><h2>Aparência</h2><button type="button" className="appearance-close" aria-label="Fechar opções de aparência" onClick={() => setAppearanceOpen(false)}><X size={16} /></button></div>
+            <div className="appearance-modes" role="group" aria-label="Escolher modo de aparência">
+              {([ ["light", "Claro"], ["dark", "Escuro"], ["classic", "Clássico"], ["custom", "Personalizado"] ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={theme === value} className={`appearance-mode${theme === value ? " is-active" : ""}`} onClick={() => setTheme(value)}>{label}</button>)}
+            </div>
+            {theme === "custom" && <div className="appearance-colors">
+              <label>Cor principal<input aria-label="Escolher cor principal" type="color" value={customColors.primary} onChange={(event) => setCustomColors({ ...customColors, primary: event.target.value })} /></label>
+              <label>Cor de destaque<input aria-label="Escolher cor de destaque" type="color" value={customColors.accent} onChange={(event) => setCustomColors({ ...customColors, accent: event.target.value })} /></label>
+              <button type="button" className="appearance-reset" onClick={resetCustomColors}><RotateCcw size={14} /> Restaurar cores originais</button>
+            </div>}
+          </section>}
+        </div>
       </header>
 
       <main className="main-content">

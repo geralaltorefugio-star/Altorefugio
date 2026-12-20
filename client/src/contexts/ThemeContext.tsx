@@ -1,19 +1,22 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light" | "dark" | "system";
-type ResolvedTheme = "light" | "dark";
+type Theme = "light" | "dark" | "classic" | "custom";
+type CustomColors = { primary: string; accent: string };
+
+const ORIGINAL_COLORS: CustomColors = { primary: "#1a0003", accent: "#b58b82" };
+const THEME_KEY = "alto-refugio-appearance";
 
 interface ThemeContextType {
   theme: Theme;
-  resolvedTheme: ResolvedTheme;
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
+  customColors: CustomColors;
+  setCustomColors: (colors: CustomColors) => void;
+  resetCustomColors: () => void;
   switchable: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-const THEME_KEY = "alto-refugio-theme";
-const LEGACY_THEME_KEY = "theme";
 
 interface ThemeProviderProps {
   children: React.ReactNode;
@@ -21,56 +24,72 @@ interface ThemeProviderProps {
   switchable?: boolean;
 }
 
-function getSystemTheme(): ResolvedTheme {
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function isTheme(value: unknown): value is Theme {
+  return value === "light" || value === "dark" || value === "classic" || value === "custom";
 }
 
-function readTheme(fallback: Theme): Theme {
+function readPreferences(defaultTheme: Theme): { theme: Theme; colors: CustomColors } {
   try {
-    const stored = localStorage.getItem(THEME_KEY) ?? localStorage.getItem(LEGACY_THEME_KEY);
-    if (stored === "light" || stored === "dark" || stored === "system") return stored;
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) {
+      const value = JSON.parse(saved) as { theme?: unknown; colors?: Partial<CustomColors> };
+      return {
+        theme: isTheme(value.theme) ? value.theme : defaultTheme,
+        colors: {
+          primary: /^#[0-9a-f]{6}$/i.test(value.colors?.primary ?? "") ? value.colors!.primary! : ORIGINAL_COLORS.primary,
+          accent: /^#[0-9a-f]{6}$/i.test(value.colors?.accent ?? "") ? value.colors!.accent! : ORIGINAL_COLORS.accent,
+        },
+      };
+    }
+    // Migrate the previous simple preference; old automatic values are intentionally discarded.
+    const legacy = localStorage.getItem("alto-refugio-theme") ?? localStorage.getItem("theme");
+    if (legacy === "light" || legacy === "dark") return { theme: legacy, colors: ORIGINAL_COLORS };
   } catch {
-    // Keep the selected default when storage is unavailable.
+    // Keep the default appearance when storage is unavailable or invalid.
   }
-  return fallback;
+  return { theme: defaultTheme, colors: ORIGINAL_COLORS };
 }
 
-export function ThemeProvider({
-  children,
-  defaultTheme = "system",
-  switchable = false,
-}: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(() => switchable ? readTheme(defaultTheme) : defaultTheme);
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => getSystemTheme());
-  const resolvedTheme: ResolvedTheme = theme === "system" ? systemTheme : theme;
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const update = () => setSystemTheme(media.matches ? "dark" : "light");
-    update();
-    media.addEventListener?.("change", update);
-    return () => media.removeEventListener?.("change", update);
-  }, []);
+export function ThemeProvider({ children, defaultTheme = "classic", switchable = true }: ThemeProviderProps) {
+  const [preferences, setPreferences] = useState(() => switchable ? readPreferences(defaultTheme) : { theme: defaultTheme, colors: ORIGINAL_COLORS });
+  const { theme, colors } = preferences;
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.toggle("dark", resolvedTheme === "dark");
-    root.dataset.theme = resolvedTheme;
-    root.style.colorScheme = resolvedTheme;
+    root.classList.toggle("dark", theme === "dark");
+    root.classList.toggle("classic", theme === "classic");
+    root.classList.toggle("custom", theme === "custom");
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme === "dark" ? "dark" : "light";
+
+    if (theme === "custom") {
+      root.style.setProperty("--custom-primary", colors.primary);
+      root.style.setProperty("--custom-primary-soft", colors.primary);
+      root.style.setProperty("--custom-accent", colors.accent);
+    } else {
+      root.style.removeProperty("--custom-primary");
+      root.style.removeProperty("--custom-primary-soft");
+      root.style.removeProperty("--custom-accent");
+    }
+
     if (switchable) {
       try {
-        localStorage.setItem(THEME_KEY, theme);
-        localStorage.setItem(LEGACY_THEME_KEY, theme);
+        localStorage.setItem(THEME_KEY, JSON.stringify({ theme, colors }));
+        localStorage.removeItem("alto-refugio-theme");
+        localStorage.removeItem("theme");
       } catch {
-        // Theme still works for this session if storage is disabled.
+        // The selected theme still applies for the current session.
       }
     }
-  }, [theme, resolvedTheme, switchable]);
+  }, [theme, colors, switchable]);
 
-  const cycleTheme = () => setTheme((current) => current === "light" ? "dark" : current === "dark" ? "system" : "light");
+  const setTheme = (next: Theme) => setPreferences((current) => ({ ...current, theme: next }));
+  const setCustomColors = (next: CustomColors) => setPreferences((current) => ({ ...current, colors: next }));
+  const resetCustomColors = () => setCustomColors(ORIGINAL_COLORS);
+  const toggleTheme = () => setPreferences((current) => ({ ...current, theme: current.theme === "classic" ? "light" : current.theme === "light" ? "dark" : current.theme === "dark" ? "custom" : "classic" }));
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggleTheme: cycleTheme, switchable }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, customColors: colors, setCustomColors, resetCustomColors, switchable }}>
       {children}
     </ThemeContext.Provider>
   );
