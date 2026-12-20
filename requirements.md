@@ -22,3 +22,4 @@
 - A página antiga permanece intacta; esta é uma nova versão editável e independente.
 - O item «Bíblia» do menu abre o leitor como janela dentro do site, na mesma aba; o texto bíblico é apresentado tal como fornecido pela API `bible-api.com`, versão `arc1911`, sem alterar a ortografia histórica dos versículos.
 - Os modos de aparência mudam sem recarregar a página e a selecção, cores principal/de destaque personalizadas e restauro de cores originais são guardados para visitas futuras.
+- A identidade visual inclui roxo eléctrico `#8B00FF` como acento moderado em palavras seleccionadas de headlines, CTAs, termos-chave, links e pequenos elementos interactivos; não substitui o bordô, o preto nem os fundos brancos e mantém contraste acessível.

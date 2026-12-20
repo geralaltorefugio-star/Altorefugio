@@ -97,7 +97,7 @@ export default function Home() {
       <section className="faith-scene reveal-scene" aria-label="Paisagem de esperança ao nascer do sol"><div className="faith-scene-copy"><p className="scene-kicker">Um instante de silêncio</p><h2>Encontra descanso.<br /><em>Renova a esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
 
       <section className="faith-content" aria-labelledby="faith-heading">
-        <div className="section-heading"><p className="eyebrow"><span className="eyebrow-mark" /> Um caminho de fé</p><h2 id="faith-heading" className="reveal-title">Palavras que acompanham o teu dia</h2><p>Leituras, orações e reflexões para os momentos simples e os dias mais difíceis.</p></div>
+        <div className="section-heading"><p className="eyebrow"><span className="eyebrow-mark" /> Um caminho de fé</p><h2 id="faith-heading" className="reveal-title">Palavras que <span className="accent-electric">acompanham</span> o teu dia</h2><p>Leituras, orações e reflexões para os momentos simples e os dias mais difíceis.</p></div>
         <div className="faith-cards">
           <Link className="faith-card reveal-card" href="/palavra"><span className="faith-icon"><BookOpen size={19} /></span><span className="faith-label">LEITURA BÍBLICA</span><h3>Uma palavra para hoje</h3><p>Encontra encorajamento nas Escrituras e leva uma ideia contigo.</p><span className="faith-card-link">Ler palavras <ArrowUpRight size={14} /></span></Link>
           <Link className="faith-card reveal-card" href="/oracoes"><span className="faith-icon"><HeartHandshake size={19} /></span><span className="faith-label">MOMENTO DE ORAÇÃO</span><h3>Orações para o caminho</h3><p>Ora pela tua família, pede força ou agradece por este novo dia.</p><span className="faith-card-link">Encontrar uma oração <ArrowUpRight size={14} /></span></Link>
@@ -107,7 +107,7 @@ export default function Home() {
 
       <section className="editorial-feature bible-feature">
         <div className="editorial-image reveal-card"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-1.webp" alt="Bíblia aberta à luz tranquila da manhã" loading="lazy" /></div>
-        <div className="editorial-copy"><p className="eyebrow"><span className="eyebrow-mark" /> PARA LER COM CALMA</p><h2 className="reveal-title">A esperança também cresce no silêncio.</h2><p>Uma passagem lida devagar pode abrir espaço para uma pergunta, uma oração ou uma nova forma de olhar para o dia.</p><blockquote>“Entrega o teu caminho ao Senhor; confia nele.”<cite>Salmo 37:5</cite></blockquote><Link className="text-link" href="/palavra">Escolher uma leitura <ArrowUpRight size={15} /></Link></div>
+        <div className="editorial-copy"><p className="eyebrow"><span className="eyebrow-mark" /> PARA LER COM CALMA</p><h2 className="reveal-title">A <span className="accent-electric">esperança</span> também cresce no silêncio.</h2><p>Uma passagem lida devagar pode abrir espaço para uma pergunta, uma oração ou uma nova forma de olhar para o dia.</p><blockquote>“Entrega o teu caminho ao Senhor; confia nele.”<cite>Salmo 37:5</cite></blockquote><Link className="text-link" href="/palavra">Escolher uma leitura <ArrowUpRight size={15} /></Link></div>
       </section>
 
       <section className="prayer-feature">
@@ -119,7 +119,7 @@ export default function Home() {
 
       <section className="hope-banner reveal-scene"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-3.webp" alt="Caminho verde iluminado pela luz do fim da tarde" loading="lazy" /><div><p className="scene-kicker">CONTINUA A CAMINHAR</p><h2>Um passo de cada vez.<br /><em>Com esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
 
-      <section className="community-invite"><div className="community-invite-icon"><Heart size={20} /></div><div><p className="eyebrow"><span className="eyebrow-mark" /> PARTILHA COM RESPEITO</p><h2>Uma palavra tua pode encorajar alguém.</h2><p>Lê as mensagens da comunidade ou deixa uma saudação para outra pessoa.</p></div><Link className="window-action" href="/comunidade">Visitar a comunidade <MessageCircle size={15} /></Link></section>
+      <section className="community-invite"><div className="community-invite-icon"><Heart size={20} /></div><div><p className="eyebrow"><span className="eyebrow-mark" /> PARTILHA COM RESPEITO</p><h2>Uma palavra tua pode <span className="accent-electric">encorajar</span> alguém.</h2><p>Lê as mensagens da comunidade ou deixa uma saudação para outra pessoa.</p></div><Link className="window-action" href="/comunidade">Visitar a comunidade <MessageCircle size={15} /></Link></section>
 
       <p className="faith-verse">Uma pausa, uma oração, um novo começo.</p>
       <section className="home-contact" aria-labelledby="contact-title">

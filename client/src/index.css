@@ -413,3 +413,31 @@ html.dark .appearance-mode.is-active { border-color: #e8c4c8; background: #63363
 html.dark .appearance-close, html.dark .appearance-reset { color: #f2eeee; }
 html.dark .appearance-reset { border-color: #51494c; }
 @media (max-width: 520px) { .appearance-panel { right: -4px; } }
+
+/* Acento eléctrico de identidade: reservado a CTAs, palavras escolhidas e pequenos detalhes. */
+:root { --electric-purple: #8B00FF; }
+.accent-electric { color: var(--electric-purple); }
+.eyebrow-mark { background: var(--electric-purple); }
+.faith-label, .faith-card-link, .devotional-reference, .practice-note strong { color: var(--electric-purple); }
+.text-link, .window-action, .bible-search-button, .admin-primary {
+  border: 1px solid var(--electric-purple);
+  color: #ffffff;
+  background: var(--electric-purple);
+}
+.text-link { padding: 10px 13px; border-bottom: 1px solid var(--electric-purple); }
+.text-link:hover, .window-action:hover, .bible-search-button:hover, .admin-primary:not(:disabled):hover {
+  border-color: #7100d1;
+  color: #ffffff;
+  background: #7100d1;
+}
+.main-nav a:hover, .window-back:hover, .window-socials a:hover, .faith-card:hover .faith-card-link,
+.phone-number:hover, .bible-chapter-navigation button:not(:disabled):hover,
+.bible-font-controls button:not(:disabled):hover, .community-comment strong { color: var(--electric-purple); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--electric-purple);
+  outline-offset: 3px;
+}
+html.dark .text-link, html.dark .window-action, html.dark .bible-search-button,
+html.dark .admin-primary { color: #ffffff; background: var(--electric-purple); }
+html.dark .text-link:hover, html.dark .window-action:hover, html.dark .bible-search-button:hover,
+html.dark .admin-primary:not(:disabled):hover { color: #ffffff; background: #7100d1; }
