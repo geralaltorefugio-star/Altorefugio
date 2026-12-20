@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Moon, Share2, Sparkles, Sun, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Moon, Share2, Sparkles, Sun, Monitor, X } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -39,7 +39,8 @@ const dailyPractices = [
 
 export default function Home() {
   const content = useSiteContent();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, resolvedTheme, toggleTheme } = useTheme();
+  const nextThemeLabel = theme === "light" ? "escuro" : theme === "dark" ? "automático" : "claro";
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export default function Home() {
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Navegação principal">
           <Link onClick={() => setMenuOpen(false)} href="/">Início</Link><Link onClick={() => setMenuOpen(false)} href="/sobre">Sobre</Link><Link onClick={() => setMenuOpen(false)} href="/palavra">Palavra</Link><Link onClick={() => setMenuOpen(false)} href="/oracoes">Orações</Link><Link onClick={() => setMenuOpen(false)} href="/reflexoes">Reflexões</Link><Link onClick={() => setMenuOpen(false)} href="/comunidade">Comunidade</Link><Link onClick={() => setMenuOpen(false)} href="/contacto">Contacto</Link><Link onClick={() => setMenuOpen(false)} href="/biblia">Bíblia</Link>
         </nav>
-        <div className="header-actions"><button className="theme-toggle" type="button" aria-label={theme === "dark" ? "Activar modo claro" : "Activar modo escuro"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button></div>
+        <div className="header-actions"><button className="theme-toggle" type="button" aria-label={`Tema ${theme === "system" ? "automático" : theme === "dark" ? "escuro" : "claro"}; activar modo ${nextThemeLabel}`} title={`Tema ${theme === "system" ? "automático" : theme === "dark" ? "escuro" : "claro"} — clicar para modo ${nextThemeLabel}`} onClick={toggleTheme}>{theme === "system" ? <Monitor size={16} /> : resolvedTheme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button></div>
       </header>
 
       <main className="main-content">

@@ -3,7 +3,7 @@
 - Reconstruir como uma página de apresentação e contacto editável, usando a página pública antiga apenas como referência de conteúdo.
 - Usar exclusivamente a marca **Alto Refúgio**; retirar as referências antigas a HTemplo/HTEMPLO e Golf Center.
 - Incorporar o logótipo fornecido pelo utilizador sem redesenhar a marca.
-- Aplicar uma paleta bordô profunda e marfim, retirada visualmente do logótipo, com contrastes acessíveis.
+- Aplicar uma paleta bordô profunda e branca, retirada visualmente do logótipo, com contrastes acessíveis; suportar modos claro, escuro e automático (preferência do dispositivo).
 - Usar títulos serifados elegantes inspirados na tipografia do logótipo e texto corrido numa sans-serif legível.
 - Reduzir a escala tipográfica: títulos contidos e texto corrido de dimensão confortável, com escala adaptável a telemóvel.
 - Incluir o telefone **+244 933761017** no fim da página inicial e também na janela «Sobre», com ligação `tel:+244933761017`.
@@ -20,4 +20,4 @@
 - Criar uma janela separada «Ajuda a comunidade a crescer», acessível a partir da comunidade e não como chamada principal na página inicial.
 - Mostrar titular, banco e IBAN apenas quando forem fornecidos pelo responsável e validados; nunca inventar dados bancários. Indicar que o apoio é voluntário.
 - A página antiga permanece intacta; esta é uma nova versão editável e independente.
-- O item «Bíblia» do menu abre o leitor como janela dentro do site, na mesma aba; o texto bíblico continua a vir da API real `bible-api.com`, na versão `arc1911`, sem geração por IA.
+- O item «Bíblia» do menu abre o leitor como janela dentro do site, na mesma aba; o texto bíblico é apresentado tal como fornecido pela API `bible-api.com`, versão `arc1911`, sem alterar a ortografia histórica dos versículos.

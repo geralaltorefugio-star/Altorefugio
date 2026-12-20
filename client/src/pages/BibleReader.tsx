@@ -189,7 +189,7 @@ export default function BibleReader() {
         {!loadingBooks && !loadingChapter && !catalogError && !error && !searchResults && !verses.length ? <p className="bible-status">Escolhe um livro e capítulo para começar a leitura.</p> : null}
       </section>
 
-      <footer className="bible-source">Tradução: <strong>Almeida Revista e Corrigida (1911)</strong> · Fonte: <a href="https://bible-api.com/" target="_blank" rel="noreferrer">bible-api.com</a> · Texto de domínio público.</footer>
+      <footer className="bible-source">Tradução: <strong>Almeida Revista e Corrigida (1911)</strong> · Fonte: <a href="https://bible-api.com/" target="_blank" rel="noreferrer">bible-api.com</a> · Texto de domínio público. Esta edição preserva a ortografia da época; os versículos são apresentados sem alterações.</footer>
     </div>
   </WindowFrame>;
 }

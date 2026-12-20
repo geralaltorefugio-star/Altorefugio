@@ -362,3 +362,39 @@ a:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
   .bible-reading-toolbar { align-items: flex-start; flex-direction: column; }
   .bible-chapter-navigation { width: 100%; justify-content: space-between; }
 }
+
+/* O tema escuro cobre o site inteiro; o modo automático activa esta classe conforme o sistema. */
+html.dark { color-scheme: dark; background: #111111; }
+html.dark body, html.dark .site-shell { color: #f5f3f1; background: #111111; }
+html.dark .site-header, html.dark .main-nav, html.dark .contact-card,
+html.dark .faith-card, html.dark .devotional-item, html.dark .prayer-card,
+html.dark .practice-card, html.dark .community-invite, html.dark .window-scrim .page-window,
+html.dark .bible-search-panel, html.dark .bible-reading, html.dark .window-contact-card,
+html.dark .admin-box, html.dark .admin-dashboard, html.dark .admin-panel,
+html.dark .admin-summary article, html.dark .admin-donation-fields,
+html.dark .support-purpose, html.dark .donation-pending, html.dark .donation-details,
+html.dark .heart-panel, html.dark .reflection-lead, html.dark .qr-card { color: #f2eeee; background-color: #1b191a; }
+html.dark .site-footer, html.dark .page-window, html.dark .bible-reading,
+html.dark .contact-card, html.dark .faith-card, html.dark .devotional-item,
+html.dark .prayer-card, html.dark .practice-card, html.dark .community-invite,
+html.dark .window-contact-card, html.dark .bible-search-panel { border-color: #484144; }
+html.dark .intro h1, html.dark .intro-copy, html.dark .section-heading h2,
+html.dark .section-heading > p:last-child, html.dark .faith-card h3,
+html.dark .faith-card p, html.dark .devotional-item h2, html.dark .devotional-item > p:not(.devotional-reference),
+html.dark .prayer-card h2, html.dark .prayer-card p, html.dark .practice-card h3,
+html.dark .practice-card p, html.dark .faith-verse, html.dark .community-invite h2,
+html.dark .community-invite p:last-child, html.dark .window-content > h1,
+html.dark .window-copy, html.dark .window-intro, html.dark .official-link,
+html.dark .bible-intro p, html.dark .bible-reading-heading h2, html.dark .bible-verses,
+html.dark .bible-status, html.dark .bible-source, html.dark .phone-number,
+html.dark .window-phone, html.dark .site-footer, html.dark .footer-note { color: #f2eeee; }
+html.dark .main-nav a, html.dark .text-link, html.dark .window-action,
+html.dark .window-socials a, html.dark .share-option, html.dark .bible-source a,
+html.dark .bible-chapter-navigation button, html.dark .bible-font-controls button { color: #e8c4c8; }
+html.dark .bible-search-row input, html.dark .bible-select-grid select,
+html.dark .admin-form input, html.dark .admin-form textarea,
+html.dark .community-form input, html.dark .community-form textarea { color: #f2eeee; background: #242123; border-color: #51494c; }
+html.dark .menu-toggle, html.dark .theme-toggle, html.dark .bible-chapter-navigation button,
+html.dark .bible-font-controls button, html.dark .window-back { color: #f2eeee; background: #242123; border-color: #51494c; }
+html.dark .social-buttons a { color: #e8c4c8; border-color: #986b73; }
+html.dark .bible-reading-heading { border-color: #484144; }
