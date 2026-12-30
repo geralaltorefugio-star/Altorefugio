@@ -18,6 +18,7 @@ async function request(path, options = {}, cookie = "") {
 const publicContent = await request("/api/site/content");
 assert.equal(publicContent.response.status, 200);
 assert.equal(publicContent.body.siteName, "Alto Refúgio");
+assert.deepEqual(Object.keys(publicContent.body).sort(), ["about", "facebook", "headline", "instagram", "intro", "phone", "siteName", "tiktok"].sort());
 
 const anonymous = await request("/api/admin/content");
 assert.equal(anonymous.response.status, 401);
@@ -56,10 +57,6 @@ const edited = {
   facebook: "https://www.facebook.com/altorefugio.ao",
   instagram: "https://www.instagram.com/altorefugio",
   tiktok: "https://www.tiktok.com/@altorefugio",
-  donationRecipient: "",
-  donationBank: "",
-  donationIban: "",
-  donationReference: "",
 };
 const invalid = await request("/api/admin/content", {
   method: "PUT",
@@ -77,13 +74,6 @@ assert.equal(saved.response.status, 200, JSON.stringify(saved.body));
 assert.equal(saved.body.content.headline, edited.headline);
 const readBack = await request("/api/site/content");
 assert.equal(readBack.body.headline, edited.headline);
-
-const invalidIban = await request("/api/admin/content", {
-  method: "PUT",
-  headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
-  body: JSON.stringify({ ...edited, donationIban: "AO000000" }),
-}, cookie);
-assert.equal(invalidIban.response.status, 400);
 
 const communityBefore = await request("/api/community/comments");
 assert.equal(communityBefore.response.status, 200);
@@ -124,4 +114,4 @@ const logout = await request("/api/admin/logout", {
 assert.equal(logout.response.status, 200);
 const afterLogout = await request("/api/admin/me", {}, cookie);
 assert.equal(afterLogout.response.status, 401);
-console.log("Isolated flows passed: admin auth/CSRF/CMS, IBAN validation, comment moderation and heart reactions.");
+console.log("Isolated flows passed: admin auth/CSRF/CMS, comment moderation and heart reactions.");

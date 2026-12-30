@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Palette, RotateCcw, Sparkles, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, BookOpen, Heart, HeartHandshake, Menu, MessageCircle, Moon, Search, Sparkles, Sun, X } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { searchSite } from "@/lib/siteSearch";
 
 export function socialDestinations(content: ReturnType<typeof useSiteContent>) {
   return [
@@ -39,9 +40,19 @@ const dailyPractices = [
 
 export default function Home() {
   const content = useSiteContent();
-  const { theme, setTheme, customColors, setCustomColors, resetCustomColors } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const searchableHomeText = useMemo(() => {
+    if (!searchOpen || typeof document === "undefined") return "";
+    return Array.from(document.querySelectorAll<HTMLElement>(".site-shell > main, .site-shell > section, .site-shell > footer"))
+      .map((element) => element.innerText || element.textContent || "")
+      .join(" ");
+  }, [searchOpen, content]);
+  const searchResults = useMemo(() => searchSite(searchQuery, content, searchableHomeText), [searchQuery, content, searchableHomeText]);
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(".reveal-title, .reveal-card, .reveal-button, .reveal-scene");
@@ -60,26 +71,40 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (searchOpen) searchInputRef.current?.focus();
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [searchOpen]);
+
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <header className={`site-header${menuOpen ? " menu-open" : ""}`}>
         <Link className="brand" href="/" aria-label={`${content.siteName} — página inicial`}><img src="/alto-refugio-logo-transparent.png" alt={content.siteName} width="1527" height="671" /></Link>
-        <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
+        <button className="menu-toggle" type="button" onClick={() => { setMenuOpen((open) => !open); setSearchOpen(false); }} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Navegação principal">
           <Link onClick={() => setMenuOpen(false)} href="/">Início</Link><Link onClick={() => setMenuOpen(false)} href="/sobre">Sobre</Link><Link onClick={() => setMenuOpen(false)} href="/palavra">Palavra</Link><Link onClick={() => setMenuOpen(false)} href="/oracoes">Orações</Link><Link onClick={() => setMenuOpen(false)} href="/reflexoes">Reflexões</Link><Link onClick={() => setMenuOpen(false)} href="/comunidade">Comunidade</Link><Link onClick={() => setMenuOpen(false)} href="/contacto">Contacto</Link><Link onClick={() => setMenuOpen(false)} href="/biblia">Bíblia</Link>
         </nav>
-        <div className="header-actions appearance-control">
-          <button className="theme-toggle" type="button" aria-label="Abrir modos de aparência" aria-expanded={appearanceOpen} aria-controls="appearance-panel" title="Personalizar aparência" onClick={() => setAppearanceOpen((open) => !open)}><Palette size={17} /></button>
-          {appearanceOpen && <section className="appearance-panel" id="appearance-panel" aria-label="Modos de aparência">
-            <div className="appearance-panel-heading"><h2>Aparência</h2><button type="button" className="appearance-close" aria-label="Fechar opções de aparência" onClick={() => setAppearanceOpen(false)}><X size={16} /></button></div>
-            <div className="appearance-modes" role="group" aria-label="Escolher modo de aparência">
-              {([ ["light", "Claro"], ["dark", "Escuro"], ["classic", "Clássico"], ["custom", "Personalizado"] ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={theme === value} className={`appearance-mode${theme === value ? " is-active" : ""}`} onClick={() => setTheme(value)}>{label}</button>)}
+        <div className="header-actions">
+          <button className="search-toggle" type="button" onClick={() => { setMenuOpen(false); setSearchOpen((open) => !open); }} aria-label={searchOpen ? "Fechar pesquisa" : "Pesquisar no site"} aria-expanded={searchOpen} aria-controls="site-search-panel" title="Pesquisar no site"><Search size={18} aria-hidden="true" /></button>
+          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"} aria-pressed={theme === "dark"} title={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}>{theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button>
+          {searchOpen && <section className="site-search-panel" id="site-search-panel" role="dialog" aria-label="Pesquisa do site">
+            <div className="site-search-field">
+              <label className="site-search-label" htmlFor="site-search-input">Pesquisar conteúdos do Alto Refúgio</label>
+              <Search size={17} aria-hidden="true" />
+              <input ref={searchInputRef} id="site-search-input" className="site-search-input" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Pesquisar no site…" autoComplete="off" />
+              <button type="button" className="site-search-close" onClick={() => setSearchOpen(false)} aria-label="Fechar pesquisa"><X size={17} aria-hidden="true" /></button>
             </div>
-            {theme === "custom" && <div className="appearance-colors">
-              <label>Cor principal<input aria-label="Escolher cor principal" type="color" value={customColors.primary} onChange={(event) => setCustomColors({ ...customColors, primary: event.target.value })} /></label>
-              <label>Cor de destaque<input aria-label="Escolher cor de destaque" type="color" value={customColors.accent} onChange={(event) => setCustomColors({ ...customColors, accent: event.target.value })} /></label>
-              <button type="button" className="appearance-reset" onClick={resetCustomColors}><RotateCcw size={14} /> Restaurar cores originais</button>
-            </div>}
+            <div className="site-search-results" aria-live="polite">
+              {!searchQuery.trim() ? <p className="site-search-message">Pesquisa páginas, leituras, orações e reflexões.</p> : searchResults.length > 0 ? <ul>{searchResults.map((result, index) => <li key={`${result.href}-${result.title}-${index}`}><Link className="site-search-result" href={result.href} onClick={() => { setSearchOpen(false); setSearchQuery(""); }}><span className="site-search-type">{result.type}</span><strong>{result.title}</strong><span className="site-search-excerpt">{result.excerpt}</span><ArrowUpRight size={15} aria-hidden="true" /></Link></li>)}</ul> : <p className="site-search-message">Não encontrámos resultados para esta pesquisa.</p>}
+            </div>
           </section>}
         </div>
       </header>
@@ -91,10 +116,12 @@ export default function Home() {
           <p className="intro-copy">{content.intro}</p>
           <div className="intro-actions"><Link className="text-link reveal-button" href="/sobre">Conhece o Alto Refúgio <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
         </section>
-
+        <figure className="hero-visual reveal-card">
+          <img src="/altorefugio-hero.webp" alt="Caminho de pedra numa paisagem serena ao nascer do sol, com uma cruz ao longe" fetchPriority="high" />
+        </figure>
       </main>
 
-      <section className="faith-scene reveal-scene" aria-label="Paisagem de esperança ao nascer do sol"><div className="faith-scene-copy"><p className="scene-kicker">Um instante de silêncio</p><h2>Encontra descanso.<br /><em>Renova a esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
+      <section className="faith-scene reveal-scene" aria-label="Convite a um instante de silêncio e esperança"><div className="faith-scene-copy"><p className="scene-kicker">Um instante de silêncio</p><h2>Encontra descanso.<br /><em>Renova a esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
 
       <section className="faith-content" aria-labelledby="faith-heading">
         <div className="section-heading"><p className="eyebrow"><span className="eyebrow-mark" /> Um caminho de fé</p><h2 id="faith-heading" className="reveal-title">Palavras que <span className="accent-electric">acompanham</span> o teu dia</h2><p>Leituras, orações e reflexões para os momentos simples e os dias mais difíceis.</p></div>
@@ -106,18 +133,18 @@ export default function Home() {
       </section>
 
       <section className="editorial-feature bible-feature">
-        <div className="editorial-image reveal-card"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-1.webp" alt="Bíblia aberta à luz tranquila da manhã" loading="lazy" /></div>
+        <div className="editorial-image reveal-card"><img src="/alto-refugio-biblia.webp" alt="Bíblia aberta à luz tranquila da manhã" loading="lazy" /></div>
         <div className="editorial-copy"><p className="eyebrow"><span className="eyebrow-mark" /> PARA LER COM CALMA</p><h2 className="reveal-title">A <span className="accent-electric">esperança</span> também cresce no silêncio.</h2><p>Uma passagem lida devagar pode abrir espaço para uma pergunta, uma oração ou uma nova forma de olhar para o dia.</p><blockquote>“Entrega o teu caminho ao Senhor; confia nele.”<cite>Salmo 37:5</cite></blockquote><Link className="text-link" href="/palavra">Escolher uma leitura <ArrowUpRight size={15} /></Link></div>
       </section>
 
       <section className="prayer-feature">
         <div className="prayer-feature-copy"><p className="eyebrow"><span className="eyebrow-mark" /> UMA ORAÇÃO SIMPLES</p><h2 className="reveal-title">Para os dias em que faltam palavras.</h2><p>“Senhor, acompanha-me hoje. Dá-me serenidade para aceitar o que não posso mudar, coragem para fazer o que está ao meu alcance e um coração atento a quem caminha comigo. Ámen.”</p><Link className="window-action" href="/oracoes">Ler mais orações <ArrowUpRight size={15} /></Link></div>
-        <div className="prayer-image reveal-card"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-2.webp" alt="Mãos juntas num momento de oração" loading="lazy" /></div>
+        <div className="prayer-image reveal-card"><img src="/alto-refugio-oracao.webp" alt="Mãos juntas num momento de oração" loading="lazy" /></div>
       </section>
 
       <section className="daily-practices" aria-labelledby="practice-heading"><div className="section-heading"><p className="eyebrow"><span className="eyebrow-mark" /> PEQUENOS GESTOS</p><h2 id="practice-heading" className="reveal-title">A fé também se vive no dia-a-dia.</h2><p>Quatro formas simples de levar esperança para os encontros de cada dia.</p></div><div className="practice-grid">{dailyPractices.map((item) => <article className="practice-card reveal-card" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
 
-      <section className="hope-banner reveal-scene"><img src="/manus-storage/public/async-images/cfaIal3Wgs63tLUY1fIGpR/image-3.webp" alt="Caminho verde iluminado pela luz do fim da tarde" loading="lazy" /><div><p className="scene-kicker">CONTINUA A CAMINHAR</p><h2>Um passo de cada vez.<br /><em>Com esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
+      <section className="hope-banner reveal-scene"><img src="/alto-refugio-caminho.webp" alt="Caminho verde iluminado pela luz do fim da tarde" loading="lazy" /><div><p className="scene-kicker">CONTINUA A CAMINHAR</p><h2>Um passo de cada vez.<br /><em>Com esperança.</em></h2><Link className="scene-link" href="/reflexoes">Fazer uma pausa <ArrowUpRight size={15} /></Link></div></section>
 
       <section className="community-invite"><div className="community-invite-icon"><Heart size={20} /></div><div><p className="eyebrow"><span className="eyebrow-mark" /> PARTILHA COM RESPEITO</p><h2>Uma palavra tua pode <span className="accent-electric">encorajar</span> alguém.</h2><p>Lê as mensagens da comunidade ou deixa uma saudação para outra pessoa.</p></div><Link className="window-action" href="/comunidade">Visitar a comunidade <MessageCircle size={15} /></Link></section>
 

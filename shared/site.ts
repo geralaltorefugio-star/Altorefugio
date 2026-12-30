@@ -7,10 +7,6 @@ export const DEFAULT_SITE_CONTENT = {
   facebook: "https://www.facebook.com/altorefugio.ao",
   instagram: "https://www.instagram.com/altorefugio",
   tiktok: "https://www.tiktok.com/@altorefugio",
-  donationRecipient: "",
-  donationBank: "",
-  donationIban: "",
-  donationReference: "",
 } as const;
 
 export type SiteContent = { -readonly [Key in keyof typeof DEFAULT_SITE_CONTENT]: string };

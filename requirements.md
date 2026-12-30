@@ -17,8 +17,6 @@
 - Retirar o botão de chamada destacado do cabeçalho; manter o telefone acessível na área de contacto.
 - Alongar a página inicial com mais leituras, orações, práticas diárias e imagens diversas da mesma linguagem visual.
 - Disponibilizar uma área de comunidade com reacção de coração e comentários. Comentários públicos só aparecem após aprovação administrativa.
-- Criar uma janela separada «Ajuda a comunidade a crescer», acessível a partir da comunidade e não como chamada principal na página inicial.
-- Mostrar titular, banco e IBAN apenas quando forem fornecidos pelo responsável e validados; nunca inventar dados bancários. Indicar que o apoio é voluntário.
 - A página antiga permanece intacta; esta é uma nova versão editável e independente.
 - O item «Bíblia» do menu abre o leitor como janela dentro do site, na mesma aba; o texto bíblico é apresentado tal como fornecido pela API `bible-api.com`, versão `arc1911`, sem alterar a ortografia histórica dos versículos.
 - Os modos de aparência mudam sem recarregar a página e a selecção, cores principal/de destaque personalizadas e restauro de cores originais são guardados para visitas futuras.

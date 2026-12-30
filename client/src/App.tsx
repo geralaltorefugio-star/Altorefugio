@@ -8,7 +8,7 @@ import Home from "./pages/Home";
 import Admin from "./pages/Admin";
 import { AboutWindow, ContactWindow, QrWindow, ShareWindow } from "./pages/PublicWindows";
 import { PrayerWindow, ReflectionWindow, WordWindow } from "./pages/SpiritualWindows";
-import { CommunityWindow, SupportWindow } from "./pages/CommunityWindows";
+import { CommunityWindow } from "./pages/CommunityWindows";
 import BibleReader from "./pages/BibleReader";
 
 // NOTE: About pages
@@ -31,7 +31,6 @@ function Router() {
       <Route path={"/reflexoes"} component={ReflectionWindow} />
       <Route path={"/comunidade"} component={CommunityWindow} />
       <Route path={"/biblia"} component={BibleReader} />
-      <Route path={"/apoio"} component={SupportWindow} />
       <Route path={"/admin"} component={Admin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
@@ -49,7 +48,7 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider
-        defaultTheme="classic"
+        defaultTheme="light"
         switchable
       >
         <TooltipProvider>

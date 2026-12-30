@@ -147,19 +147,13 @@ export default function Admin() {
           <label>Facebook<input type="url" maxLength={240} value={content.facebook} onChange={(event) => setField("facebook", event.target.value)} /></label>
           <label>Instagram<input type="url" maxLength={240} value={content.instagram} onChange={(event) => setField("instagram", event.target.value)} /></label>
           <label>TikTok<input type="url" maxLength={240} value={content.tiktok} onChange={(event) => setField("tiktok", event.target.value)} /></label>
-          <div className="admin-donation-fields"><strong>Apoio voluntário</strong><p>Os dados aparecem apenas depois de preenchidos e com IBAN válido.</p>
-            <label>Titular da conta<input maxLength={120} value={content.donationRecipient} onChange={(event) => setField("donationRecipient", event.target.value)} /></label>
-            <label>Banco<input maxLength={100} value={content.donationBank} onChange={(event) => setField("donationBank", event.target.value)} /></label>
-            <label>IBAN<input autoComplete="off" maxLength={40} value={content.donationIban} onChange={(event) => setField("donationIban", event.target.value)} placeholder="Validado ao guardar" /></label>
-            <label>Referência opcional<input maxLength={100} value={content.donationReference} onChange={(event) => setField("donationReference", event.target.value)} /></label>
-          </div>
           <button className="admin-primary" type="submit" disabled={saving}><Save size={15} /> {saving ? "A guardar…" : "Guardar alterações"}</button>
         </form>}
       </section>
       <section className="admin-panel" aria-labelledby="settings-title"><div className="admin-panel-heading"><div><span className="card-label">Definições</span><h2 id="settings-title">Acesso administrativo</h2></div></div>
         <p className="admin-help">Sessão iniciada como <strong>{auth.email}</strong>. As alterações de palavra-passe terminam todas as sessões activas.</p>
         <form className="admin-form" onSubmit={(event) => void handleCredentials(event)}><label>Email actual<input type="email" autoComplete="username" maxLength={320} value={newEmail} onChange={(event) => setNewEmail(event.target.value)} placeholder={auth.email} required /></label><label>Palavra-passe actual<input type="password" autoComplete="current-password" minLength={12} maxLength={256} value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required /></label><label>Nova palavra-passe<input type="password" autoComplete="new-password" minLength={12} maxLength={256} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required /></label><button className="admin-secondary" type="submit" disabled={saving}>{saving ? "A actualizar…" : "Actualizar credenciais"}</button><p className="admin-small">Use uma palavra-passe única com pelo menos 12 caracteres.</p></form>
-        <div className="admin-adaptation"><strong>Módulos adaptados</strong><p>Como este é um site de apresentação e contacto, o painel gere conteúdos, contactos, apoio voluntário e comentários. Vendas, produtos e clientes não se aplicam.</p></div>
+        <div className="admin-adaptation"><strong>Módulos adaptados</strong><p>O painel gere conteúdos, contactos e comentários.</p></div>
       </section>
     </div>
     <section className="admin-panel admin-moderation" aria-labelledby="moderation-title"><div className="admin-panel-heading"><div><span className="card-label">Comunidade</span><h2 id="moderation-title">Mensagens por rever ({pendingComments.length})</h2></div><button className="admin-secondary" type="button" onClick={() => void loadPendingComments()}>Actualizar</button></div>

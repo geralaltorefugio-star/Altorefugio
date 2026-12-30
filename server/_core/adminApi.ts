@@ -204,10 +204,6 @@ function validateContent(input: unknown): SiteContent | null {
     facebook: 240,
     instagram: 240,
     tiktok: 240,
-    donationRecipient: 120,
-    donationBank: 100,
-    donationIban: 50,
-    donationReference: 100,
   };
   for (const key of ALLOWED_KEYS) {
     const value = raw[key];
@@ -231,20 +227,7 @@ function validateContent(input: unknown): SiteContent | null {
       return null;
     }
   }
-  result.donationIban = result.donationIban.replace(/\s/g, "").toUpperCase();
-  if (result.donationIban && !isValidIban(result.donationIban)) return null;
   return result;
-}
-
-function isValidIban(value: string): boolean {
-  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(value)) return false;
-  const rearranged = value.slice(4) + value.slice(0, 4);
-  let remainder = 0;
-  for (const char of rearranged) {
-    const digits = char >= "A" && char <= "Z" ? String(char.charCodeAt(0) - 55) : char;
-    for (const digit of digits) remainder = (remainder * 10 + Number(digit)) % 97;
-  }
-  return remainder === 1;
 }
 
 function visitorHash(value: unknown): string | null {
